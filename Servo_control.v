@@ -69,5 +69,7 @@ always @(posedge clk) begin
         servo_pwm <= 1'b1;                    // frame starts: go high
     else if (servo_count >= pulse_width)
         servo_pwm <= 1'b0;                    // time's up: go low
+
+    assign servo_out = servo_pwm;
 end
 endmodule
