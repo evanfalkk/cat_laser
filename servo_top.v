@@ -27,7 +27,7 @@ module servo_top(
         .servo_count (servo_count),
         .left        (clean_btn[0]),
         .right       (clean_btn[1]),
-        .servo_pwm   (servo[0])
+        .servo_out   (servo[0])
     );
  
     Servo_control servo1 (
@@ -36,7 +36,7 @@ module servo_top(
         .servo_count (servo_count),
         .left        (clean_btn[2]),
         .right       (clean_btn[3]),
-        .servo_pwm   (servo[1])
+        .servo_out   (servo[1])
     );
  
 endmodule
