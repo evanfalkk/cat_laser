@@ -21,7 +21,7 @@ module servo_top(
         .servo_tick  (servo_tick)
     );
  
-    Servo_ctrl servo0 (
+    Servo_control servo0 (
         .clk         (clk),
         .servo_tick  (servo_tick),
         .servo_count (servo_count),
@@ -30,7 +30,7 @@ module servo_top(
         .servo_pwm   (servo[0])
     );
  
-    Servo_ctrl servo1 (
+    Servo_control servo1 (
         .clk         (clk),
         .servo_tick  (servo_tick),
         .servo_count (servo_count),
