@@ -3,7 +3,7 @@ module btn_inputs(
     input        clk,
     input  [3:0] btn,
     output [3:0] clean_btn,
-    output [3:0] press_pulse
+   // output [3:0] press_pulse
 );
 
     wire [3:0] sync_btn;
