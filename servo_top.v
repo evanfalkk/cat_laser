@@ -2,13 +2,20 @@
 module servo_top(
     input        clk,
     input  [3:0] btn,
-    output [1:0] servo
+    output [1:0] servo,
+
+    input sw //recenter switch
 );
  
     wire [3:0]  clean_btn;
     wire [20:0] servo_count;
     wire        servo_tick;
- 
+
+    //current positions of each servo (0-100)
+    wire [6:0] pan_position;
+    wire [6:0] tilt_position;
+
+    
     btn_inputs buttons (
         .clk         (clk),
         .btn         (btn),
@@ -20,22 +27,28 @@ module servo_top(
         .servo_count (servo_count),
         .servo_tick  (servo_tick)
     );
- 
+
+     PositionTracker positions (
+        .clk           (clk),
+        .servo_tick    (servo_tick),
+        .clean_btn     (clean_btn),
+        .recenter      (sw),
+        .pan_position  (pan_position),
+        .tilt_position (tilt_position)
+    );
+
+    
     Servo_control servo0 (
         .clk         (clk),
-        .servo_tick  (servo_tick),
+        .position(pan_position),
         .servo_count (servo_count),
-        .left        (clean_btn[0]),
-        .right       (clean_btn[1]),
         .servo_out   (servo[0])
     );
  
     Servo_control servo1 (
         .clk         (clk),
-        .servo_tick  (servo_tick),
         .servo_count (servo_count),
-        .left        (clean_btn[2]),
-        .right       (clean_btn[3]),
+        .position(tilt_position),
         .servo_out   (servo[1])
     );
  
