@@ -52,13 +52,13 @@ always @(posedge clk) begin
             end
 
             else if (clean_btn[1] && !clean_btn[0]) begin
-                if (pan_position < 100)
+                if (pan_position < 99)
                     pan_position <= pan_position + 1'b1; // right
             end
         
         //titl control, btn[2] is up, btn[3] is down
         if (clean_btn[2] && !clean_btn[3]) begin
-                if (tilt_position < 100)
+            if (tilt_position < 99)
                     tilt_position <= tilt_position + 1'b1; // up
             end
 
