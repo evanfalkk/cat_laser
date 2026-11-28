@@ -4,10 +4,10 @@ module servo_top(
     input  [3:0] btn,
     output [1:0] servo,
 
-    input sw, //recenter switch
+    input [11:0] sw, //recenter switch
 
-    output [6:0] seg,
-    output [3:0] an
+    output [6:0] seg_cat,
+    output [3:0] seg_an
 );
  
     wire [3:0]  clean_btn;
@@ -21,7 +21,7 @@ module servo_top(
 
     Synchronizer switch_sync ( 
         .clk(clk), 
-        .async_in (sw), 
+        .async_in (sw[0]), 
         .sync_out (sync_sw) 
     );
 
@@ -66,8 +66,8 @@ displaydriver display (
         .clk           (clk),
         .pan_position  (pan_position),
         .tilt_position (tilt_position),
-        .seg           (seg),
-        .an            (an)
+    .seg           (seg_cat),
+    .an            (seg_an)
     );
     
 endmodule
