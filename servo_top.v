@@ -5,6 +5,10 @@ module servo_top(
     output [1:0] servo,
 
     input sw //recenter switch
+
+    output [1:0] servo,
+    output [6:0] seg,
+    output [3:0] an
 );
  
     wire [3:0]  clean_btn;
@@ -58,5 +62,13 @@ module servo_top(
         .position(tilt_position),
         .servo_out   (servo[1])
     );
- 
+
+display_driver display (
+        .clk           (clk),
+        .pan_position  (pan_position),
+        .tilt_position (tilt_position),
+        .seg           (seg),
+        .an            (an)
+    );
+    
 endmodule
