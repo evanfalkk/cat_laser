@@ -4,7 +4,7 @@ module servo_top(
     input  [3:0] btn,
     output [1:0] servo,
 
-    input sw //recenter switch
+    input sw, //recenter switch
 
     output [1:0] servo,
     output [6:0] seg,
