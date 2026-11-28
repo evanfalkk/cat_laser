@@ -6,7 +6,6 @@ module servo_top(
 
     input sw, //recenter switch
 
-    output [1:0] servo,
     output [6:0] seg,
     output [3:0] an
 );
