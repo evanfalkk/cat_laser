@@ -10,10 +10,17 @@ module servo_top(
     wire [3:0]  clean_btn;
     wire [20:0] servo_count;
     wire        servo_tick;
+    wire sync_sw;
 
     //current positions of each servo (0-100)
     wire [6:0] pan_position;
     wire [6:0] tilt_position;
+
+    Synchronizer switch_sync ( 
+        .clk(clk), 
+        .async_in (sw), 
+        .sync_out (sync_sw) 
+    );
 
     
     btn_inputs buttons (
@@ -32,7 +39,7 @@ module servo_top(
         .clk           (clk),
         .servo_tick    (servo_tick),
         .clean_btn     (clean_btn),
-        .recenter      (sw),
+         .recenter      (sync_sw),
         .pan_position  (pan_position),
         .tilt_position (tilt_position)
     );
