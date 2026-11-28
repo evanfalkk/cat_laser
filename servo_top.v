@@ -62,7 +62,7 @@ module servo_top(
         .servo_out   (servo[1])
     );
 
-display_driver display (
+displaydriver display (
         .clk           (clk),
         .pan_position  (pan_position),
         .tilt_position (tilt_position),
