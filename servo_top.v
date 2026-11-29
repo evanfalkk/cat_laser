@@ -19,6 +19,9 @@ module servo_top(
     wire [6:0] pan_position;
     wire [6:0] tilt_position;
 
+    wire [3:0] fsm_btn;
+    wire fsm_recenter;
+    
     Synchronizer switch_sync ( 
         .clk(clk), 
         .async_in (sw[0]), 
@@ -31,7 +34,20 @@ module servo_top(
         .btn         (btn),
         .clean_btn   (clean_btn)
     );
- 
+
+    servo_fsm FSM (
+        .clk(clk),
+
+        .clean_btn(clean_btn),
+        .recenter_switch(sync_sw),
+
+        .pan_position(pan_position),
+        .tilt_position(tilt_position),
+
+        .fsm_btn(fsm_btn),
+        .fsm_recenter(fsm_recenter)
+    );
+    
     Clockdivider frame (
         .clk         (clk),
         .servo_count (servo_count),
@@ -41,8 +57,8 @@ module servo_top(
      PositionTracker positions (
         .clk           (clk),
         .servo_tick    (servo_tick),
-        .clean_btn     (clean_btn),
-         .recenter      (sync_sw),
+         .clean_btn     (fsm_btn),
+         .recenter      (fsm_recenter),
         .pan_position  (pan_position),
         .tilt_position (tilt_position)
     );
