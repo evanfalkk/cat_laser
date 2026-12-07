@@ -63,15 +63,15 @@ module servo_top(
         .tilt_position (tilt_position)
     );
 
-    
+    //pan
     Servo_control servo0 (
         .clk         (clk),
         .position(pan_position),
         .servo_count (servo_count),
         .servo_out   (servo[0])
     );
- 
-    Servo_control servo1 (
+ //tilt
+    Servo_control  #( .min_pw(50000)) servo1(
         .clk         (clk),
         .servo_count (servo_count),
         .position(tilt_position),
@@ -86,4 +86,3 @@ displaydriver display (
     .an            (seg_an)
     );
     
-endmodule
